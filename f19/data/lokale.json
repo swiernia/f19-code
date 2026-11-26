@@ -39,7 +39,7 @@
    "karta_pdf": "karty_lokali/Fabryczna19_L4_karta_sprzedazowa.pdf",
    "karta_img": "img/karty_lokali_img/KL_A4.jpg",
    "logo": "img/logo.png",
-   "cena": "329 000 zł"
+   "cena": null
   },
   {
    "id": "A5",
@@ -69,7 +69,7 @@
    "karta_pdf": "karty_lokali/Fabryczna19_L7_karta_sprzedazowa.pdf",
    "karta_img": "img/karty_lokali_img/KL_A7.jpg",
    "logo": "img/logo.png",
-   "cena": "305 000 zł"
+   "cena": null
   },
   {
    "id": "A8",
@@ -309,7 +309,7 @@
    "karta_pdf": "karty_lokali/Fabryczna19_L31_karta_sprzedazowa.pdf",
    "karta_img": "img/karty_lokali_img/KL_A31.jpg",
    "logo": "img/logo.png",
-   "cena": "549 000 zł"
+   "cena": null
   },
   {
    "id": "A32",
@@ -457,7 +457,7 @@
   },
   {
    "id": "MP-N3",
-   "cena": "15 000 zł",
+   "cena": null,
    "grupa": "Miejsca postojowe na patio",
    "rodzaj": "Standard"
   },
@@ -573,7 +573,7 @@
   },
   {
    "id": "A.01.KL04",
-   "cena": "13 000 zł",
+   "cena": null,
    "grupa": "Komórki lokatorskie",
    "powierzchnia": "2,69"
   },

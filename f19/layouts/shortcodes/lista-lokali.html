@@ -101,3 +101,62 @@
 		</div>
 	</div>
 </section>
+
+{{- /* ---------- popup z historia ceny ----------
+  Przywrocone 27.11.2026. Odtworzenie zrodla strony zachowalo klikalny
+  <span class="price">, ale zgubilo mechanizm: obiekt z historia, obsluge
+  kliknięcia i modal. Klikniecie w cene nie robilo nic.
+
+  Dane: data/historia_cen.json. Punkty do 2026-09-26 pochodza z opublikowanej
+  strony (f19-deploy, commit 3f9e943), kolejne dopisuje
+  tools/buduj_dane_strony.py przy zmianie ceny w Airtable.
+*/ -}}
+<div id="price-history-modal" style="display:none; position:fixed; top:0; left:0; width:100vw; height:100vh; background:rgba(0,0,0,0.4); z-index:999;">
+  <div style="background:#aaa; max-width:450px; margin:10% auto; padding:24px; border-radius:8px; position:relative;">
+    <div id="price-history-content"></div>
+    <h4 style="text-align: center"><button onclick="document.getElementById('price-history-modal').style.display='none'" style="margin-top:20px;">Zamknij</button></h4>
+  </div>
+</div>
+
+<script>
+{{- /* safeJS jest konieczne: samo `jsonify` w kontekscie <script> Hugo
+       escape'uje wartosc do STRINGA JS, wiec priceHistories[lokal] bylo
+       undefined i popup mowil "brak danych" dla kazdej pozycji. */ -}}
+const priceHistories = {{ (index .Site.Data.historia_cen "historia") | jsonify | safeJS }};
+
+document.addEventListener("DOMContentLoaded", function() {
+  const modal = document.getElementById('price-history-modal');
+  const tresc = document.getElementById('price-history-content');
+
+  document.querySelectorAll('.price').forEach(function(el) {
+    el.addEventListener('click', function() {
+      const lokal = el.getAttribute('data-mieszkanie');
+      const historia = priceHistories[lokal];
+      if (!historia || !historia.length) {
+        // Brak historii mowimy wprost, zamiast pokazywac pusta tabele.
+        tresc.innerHTML = "Brak danych o historii ceny dla: " + lokal;
+      } else {
+        let html = `<h3>Historia cen dla: ${lokal}</h3>`;
+        html += `<table style="border-collapse:collapse;"><tr>
+          <th style="border:1px solid #aaa; padding:4px;">Data</th>
+          <th style="border:1px solid #aaa; padding:4px;">Cena</th>
+          <th style="border:1px solid #aaa; padding:4px;">Cena za m²</th>
+        </tr>`;
+        historia.forEach(function(w) {
+          html += `<tr>
+            <td style="border:1px solid #aaa; padding:4px;">${w.data}</td>
+            <td style="border:1px solid #aaa; padding:4px;">${w.cena}</td>
+            <td style="border:1px solid #aaa; padding:4px;">${w.cena_m2}</td>
+          </tr>`;
+        });
+        tresc.innerHTML = html + `</table>`;
+      }
+      modal.style.display = 'block';
+    });
+  });
+
+  modal.addEventListener('click', function(event) {
+    if (event.target === this) this.style.display = 'none';
+  });
+});
+</script>
