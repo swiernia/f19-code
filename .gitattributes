@@ -1,3 +1,9 @@
+# Jedno zrodlo prawdy dla koncow linii: w repozytorium i w kopii roboczej LF.
+# Bez tego laptop (CRLF) i VPS (LF) buduja ROZNE pliki - roznica wyszla
+# 27.11.2026 w index.xml: te same dane, inne biale znaki w <description>.
+# Strona bylaby przepisywana tam i z powrotem przy kazdej publikacji.
+* text=auto eol=lf
+
 # Pliki binarne NIE podlegaja konwersji koncow linii.
 #
 # Dodane 27.11.2026 przy wciaganiu motywu do repozytorium: git uznal karty
