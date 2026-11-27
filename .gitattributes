@@ -1,0 +1,20 @@
+# Pliki binarne NIE podlegaja konwersji koncow linii.
+#
+# Dodane 27.11.2026 przy wciaganiu motywu do repozytorium: git uznal karty
+# lokali (PDF) i czesc obrazow za tekst, bo nie maja bajtu NUL na poczatku,
+# i zapowiedzial zamiane LF na CRLF. Taki plik wraca z klonu na Linuksie
+# ZMIENIONY - czyli uszkodzony PDF na stronie, wygladajacy na poprawny w git.
+*.pdf   binary
+*.jpg   binary
+*.jpeg  binary
+*.png   binary
+*.gif   binary
+*.ico   binary
+*.webp  binary
+*.woff  binary
+*.woff2 binary
+*.ttf   binary
+*.eot   binary
+*.otf   binary
+*.xlsx  binary
+*.zip   binary

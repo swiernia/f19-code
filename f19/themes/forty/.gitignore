@@ -1,0 +1,7 @@
+# Demo motywu z upstreamu (MarcusVirg/forty) - 24 MB, ktorych build nie uzywa.
+# Motyw zostal wciagniety do repozytorium 27.11.2026, bo byl gitlinkiem BEZ
+# wpisu w .gitmodules, a jego lokalne zmiany (naglowek, kontakt, baner, zdjecia
+# inwestycji w static/) nie istnialy nigdzie poza laptopem. Swiezy klon dostawal
+# pusty katalog motywu i budowa padala - wiec strony nie dalo sie zbudowac na VPS.
+exampleSite/
+images/
